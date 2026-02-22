@@ -1,0 +1,582 @@
+/* 1. إعدادات الألوان والخطوط (دماغ الميتافيرس) */
+:root {
+  --neon-green: #39ff14; /* الأخضر النيون الملععلع */
+  --meta-purple: #6a0dad; /* البنفسجي العميق من الصورة */
+  --meta-blue: #001242; /* الأزرق الكوني للعمق البصري */
+  --dark-void: #05010a; /* الأسود الكربوني */
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(
+    circle at center,
+    var(--meta-blue),
+    var(--dark-void)
+  ) !important;
+  color: white;
+  font-family: "Cairo", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 88%;
+  margin: 0 auto;
+}
+
+/* 2. تنسيق الهيدر القوسي (The Hero Arch) */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-text {
+  flex: 1.2;
+}
+
+.meta-badge {
+  background: rgba(106, 13, 173, 0.2);
+  color: var(--neon-green);
+  padding: 8px 20px;
+  border-radius: 50px;
+  display: inline-block;
+  border: 1px solid var(--neon-green);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.hero-text h1 {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: white;
+}
+
+.hero-text h1 span {
+  color: var(--neon-green);
+  text-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+}
+
+.arch-frame {
+  width: 400px;
+  height: 520px;
+  border: 3px solid var(--neon-green);
+  border-radius: 200px 200px 30px 30px; /* القوس العالمي اللي اتفقنا عليه */
+  position: relative;
+  box-shadow:
+    0 0 40px rgba(57, 255, 20, 0.3),
+    inset 0 0 20px var(--meta-purple);
+  overflow: hidden;
+}
+
+.arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9) contrast(1.1);
+}
+
+/* 3. شبكة المشاريع (التقسيم الثلاثي) */
+.projects-section {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.section-title span {
+  color: var(--neon-green);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 كروت في الصف بالمللي */
+  gap: 30px;
+}
+
+.p-card {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 40px;
+  height: 350px;
+  transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.neon-border {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.15);
+}
+
+.p-card:hover {
+  transform: translateY(-15px);
+  border-color: var(--neon-green);
+  box-shadow: 0 10px 40px rgba(57, 255, 20, 0.3);
+  background: rgba(106, 13, 173, 0.05);
+}
+
+/* 4. كارت المشروع السابع العملاق (Featured) */
+.featured-card {
+  grid-column: span 3; /* يفرش بعرض الـ 3 كروت */
+  height: 450px;
+  border: 2px solid var(--neon-green);
+  background: linear-gradient(90deg, rgba(106, 13, 173, 0.2), transparent);
+  display: flex;
+  align-items: center;
+}
+
+.featured-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 40px;
+}
+
+.btn-main-neon {
+  background: var(--neon-green);
+  color: black;
+  padding: 18px 45px;
+}
+.visual-arch img {
+  filter: contrast(1.1) brightness(1.05) saturate(1.2);
+  /* ده هيخلي ألوان الجاكيت الجينز والخلفية الخضراء تنطق */
+  object-fit: cover;
+}
+@keyframes pulse {
+  0% {
+    text-shadow:
+      0 0 5px #39ff14,
+      0 0 10px #39ff14;
+  }
+  50% {
+    text-shadow:
+      0 0 20px #39ff14,
+      0 0 30px #32cd32;
+  }
+  100% {
+    text-shadow:
+      0 0 5px #39ff14,
+      0 0 10px #39ff14;
+  }
+}
+
+.hero-title {
+  animation: pulse 3s infinite;
+}
+/* ضيف الكود ده في ملف الـ CSS */
+.visual-arch {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s ease-out;
+}
+
+.visual-arch.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes neon-pulse {
+  0% {
+    filter: drop-shadow(0 0 5px #39ff14);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px #39ff14);
+  }
+  100% {
+    filter: drop-shadow(0 0 5px #39ff14);
+  }
+}
+
+.visual-arch img {
+  animation: neon-pulse 4s infinite ease-in-out;
+}
+/* تنسيق كارت المشروع نفسه */
+.p-card {
+  overflow: hidden; /* عشان أي حاجة تخرج بره الكارت تختفي */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* تنسيق الصورة جوه الكارت */
+.p-card img {
+  width: 100%; /* تاخد عرض الكارت كله */
+  height: 180px; /* نثبت الطول عشان الكروت تبقى سوا واحد */
+  object-fit: cover; /* أهم خاصية: بتقص الزيادة من الصورة بدل ما تمطها */
+  border-radius: 12px; /* دوران خفيف عشان يليق مع ستايل الميتافيرس */
+  margin-bottom: 15px;
+  border: 1px solid rgba(57, 255, 20, 0.2); /* برواز أخضر نيون خفيف */
+}
+.p-card img {
+  width: 100%; /* العرض يملأ الكارت */
+  height: 180px; /* ثبت الطول عشان الكروت كلها تبقى سوا واحد */
+  object-fit: cover; /* أهم سطر: هيقص الزيادة من السكرين شوت بدل ما يمطها */
+  object-position: top; /* يخلي التركيز على الجزء اللي فوق من السكرين شوت */
+  border-radius: 12px; /* دوران حواف شيك */
+  border: 1px solid rgba(57, 255, 20, 0.3); /* برواز نيون خفيف */
+  transition: transform 0.3s ease; /* عشان الحركة اللي هنعملها تحت */
+}
+
+/* حركة صياعة لما العميل يقف بالماوس على الكارت */
+.p-card:hover img {
+  transform: scale(1.05); /* تكبير بسيط للصورة */
+  border-color: #39ff14; /* النيون ينور أكتر */
+}
+.p-card img {
+  width: 100%; /* تملا العرض بالكامل */
+  height: 220px; /* نزود الطول شوية عشان نملا المساحة الفاضية */
+  object-fit: cover; /* أهم سطر: هيخلي الصورة تملا البرواز وتقص الزيادات */
+  object-position: top; /* يخلي التركيز على الجزء اللي فوق من السكرين شوت */
+  border-radius: 12px;
+  border: 1px solid rgba(57, 255, 20, 0.4); /* برواز نيون واضح */
+  margin-bottom: 20px;
+}
+
+.p-card {
+  padding: 10px; /* تقليل الحواف الداخلية عشان الصورة تاخد راحتها */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+/* تنسيق سيكشن المشروع الأكبر */
+.featured-project {
+  width: 100%;
+  grid-column: 1 / -1; /* لو هو جوه جريد، ده هيخليه ياخد العرض كله */
+  display: flex;
+  flex-direction: row-reverse; /* يخلي الصورة في ناحية والكلام في ناحية */
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid #39ff14; /* برواز نيون أقوى لأنه المشروع الأكبر */
+  border-radius: 20px;
+  margin-top: 50px;
+}
+
+/* تكبير الصورة في المشروع الأكبر */
+.featured-project img {
+  width: 50% !important; /* تاخد نص مساحة الكارت الكبير */
+  height: 400px !important; /* طول محترم يليق بمشروع كبير */
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* تنسيق الكلام في المشروع الأكبر */
+.featured-content {
+  width: 50%;
+  text-align: right;
+}
+/* تنسيق الكارت الأكبر عشان يفرش عرض الصفحة كلها */
+.featured-card {
+  grid-column: 1 / -1 !important; /* يكسر نظام الأعمدة ويفرش بالعرض */
+  width: 100%;
+  margin-top: 40px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 2px solid #39ff14;
+  border-radius: 20px;
+  overflow: hidden; /* يمنع أي حاجة تخرج بره البرواز */
+}
+
+/* تظبيط توزيع الصورة والنص جوه الكارت */
+.featured-flex {
+  display: flex;
+  flex-direction: row-reverse; /* النص يمين والصورة شمال */
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px;
+  gap: 30px;
+}
+
+/* تظبيط مساحة النص */
+.feat-text {
+  flex: 1;
+  text-align: right;
+}
+
+/* تظبيط مساحة الصورة */
+.feat-img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.feat-img img {
+  width: 100% !important;
+  max-width: 550px; /* كبرنا الصورة عشان تملا الفراغ */
+  height: 350px;
+  object-fit: cover; /* يقص السكرين شوت بشكل احترافي */
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+/* عشان الموقع ما يبوظش على الموبايل */
+@media (max-width: 900px) {
+  .featured-flex {
+    flex-direction: column;
+    text-align: center;
+  }
+  .feat-text {
+    text-align: center;
+    padding-right: 0;
+  }
+}
+/* تنسيق سيكشن المشاريع بالكامل */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(300px, 1fr)
+  ); /* يخلي الكروت تترص جنب بعض */
+  gap: 25px;
+  width: 100%;
+  align-items: start;
+}
+
+/* الكارت الأكبر: نخليه ياخد مساحة عمودين بس مش الشاشة كلها */
+.featured-card {
+  grid-column: span 2; /* ياخد مساحة كارتين جنب بعض عشان الكروت التانية تظهر جنبه أو تحته */
+  display: flex;
+  flex-direction: column; /* نرجع الصورة والنص فوق بعض عشان نوفر مساحة عرضية */
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid #39ff14;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* تظبيط حجم الصورة في الكارت الأكبر */
+.feat-img img {
+  width: 100%;
+  height: 250px; /* طول متوسط عشان ما يغطيش على السيكشن */
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* الكروت العادية (p-card) */
+.p-card {
+  height: 100%; /* عشان كلهم يبقوا نفس الطول */
+  display: flex;
+  flex-direction: column;
+}
+.p-card:hover {
+  transform: translateY(-10px); /* الكارت يترفع لفوق شوية */
+  border-color: #39ff14; /* النيون ينور أكتر */
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+  transition: all 0.3s ease;
+}
+.scroll-down {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.arrow span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-bottom: 3px solid #39ff14; /* لون النيون الأخضر بتاعنا */
+  border-right: 3px solid #39ff14;
+  transform: rotate(45deg);
+  margin: -10px;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+.main-footer {
+  padding: 40px 0;
+  background: #050505;
+  border-top: 1px solid rgba(57, 255, 20, 0.2);
+  text-align: center;
+  margin-top: 50px;
+}
+
+.social-links a {
+  color: #39ff14;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  text-shadow: 0 0 10px #39ff14;
+}
+/* ضبط عام لكل الشاشات عشان مفيش حاجة تخرج بره */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden; /* بيمنع الهزة يمين وشمال في الموبايل */
+}
+
+/* --- تعديلات الشاشات الصغيرة --- */
+@media (max-width: 992px) {
+  /* الـ Hero Section */
+  .hero-section {
+    padding: 20px;
+    text-align: center;
+  }
+
+  /* شبكة المشاريع */
+  .projects-grid {
+    display: flex !important; /* بنلغي الـ Grid ونخليهم فوق بعض */
+    flex-direction: column;
+    gap: 30px;
+    padding: 10px;
+  }
+
+  /* الكارت الكبير (Featured) */
+  .featured-card {
+    width: 100% !important;
+    margin: 0 auto;
+  }
+
+  .featured-flex {
+    flex-direction: column !important; /* النص فوق الصورة */
+    padding: 20px !important;
+  }
+
+  .feat-text {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .feat-img img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* الكروت العادية */
+  .p-card {
+    width: 100% !important;
+  }
+}
+/* --- ضبط استجابة الشاشات (Mobile & Tablet) --- */
+
+/* للتابلت والآيباد */
+@media screen and (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr) !important; /* كارتين بس جنب بعض */
+  }
+
+  .featured-card {
+    grid-column: span 2 !important;
+  }
+}
+
+/* للموبايل (الحل الجذري للصور اللي بعتها) */
+@media screen and (max-width: 768px) {
+  /* تظبيط الهيدر والـ Hero */
+  .hero-section {
+    flex-direction: column-reverse; /* الصورة فوق والنص تحتها */
+    text-align: center;
+    padding: 80px 20px 40px;
+    min-height: auto;
+  }
+
+  .hero-text h1 {
+    font-size: 2rem !important; /* تصغير الخط عشان م يخرجش بره الشاشة */
+    line-height: 1.2;
+  }
+
+  /* تظبيط المشاريع (عمود واحد) */
+  .projects-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 15px !important;
+    gap: 25px;
+  }
+
+  /* الكارت الكبير (Featured) */
+  .featured-flex {
+    flex-direction: column !important;
+    padding: 15px !important;
+  }
+
+  .feat-img img {
+    width: 100% !important;
+    max-width: none !important;
+    height: 200px !important;
+  }
+
+  .feat-text {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  /* الكروت العادية */
+  .p-card {
+    width: 100% !important;
+    margin: 0 auto;
+  }
+
+  /* السهم النازل */
+  .scroll-down {
+    bottom: 20px;
+  }
+}
+/* 1. ضبط أساسي لمنع الخروج عن الحواف */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* --- الحل النهائي للموبايل والتابلت --- */
+
+/* 1. ضبط عام لمنع القطع اللي في الصورة 12 */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  /* تظبيط الهيرو (صورة 11) */
+  .hero-flex {
+    flex-direction: column !important; /* النص والصورة فوق بعض */
+    text-align: center;
+    padding: 40px 15px !important;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem !important; /* عشان الكلام م يخرجش بره */
+  }
+
+  /* تظبيط شبكة المشاريع (صورة 12) */
+  .projects-grid {
+    display: flex !important;
+    flex-direction: column !important; /* كارت واحد في السطر */
+    align-items: center;
+    width: 100% !important;
+    padding: 10px !important;
+  }
+
+  .p-card,
+  .featured-card {
+    width: 100% !important; /* الكارت يملأ العرض */
+    max-width: 380px;
+  }
+}
